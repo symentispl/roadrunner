@@ -10,7 +10,7 @@
     <artifactId>roadrunner-reports-html</artifactId>
 
     <properties>
-        <chartjs.version>4.6.1</chartjs.version>
+        <chartjs.version>4.6.2</chartjs.version>
         <graaljs.version>25.6.5.1</graaljs.version>
     </properties>
 
