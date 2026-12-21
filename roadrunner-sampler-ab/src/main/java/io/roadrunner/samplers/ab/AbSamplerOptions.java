@@ -46,13 +46,18 @@ public class AbSamplerOptions implements SamplerOptions<AbSamplerProvider> {
     @SamplerOption(names = "-T", description = "Content-type header for POST/PUT data", defaultValue = "text/plain")
     public String contentType = "text/plain";
 
-    @SamplerOption(names = "-s", description = "Maximum seconds to wait for each response (default: 30)", defaultValue = "30")
+    @SamplerOption(
+            names = "-s",
+            description = "Maximum seconds to wait for each response (default: 30)",
+            defaultValue = "30")
     public int timeout = 30;
 
     @SamplerOption(names = "-i", description = "Use HEAD instead of GET", defaultValue = "false")
     public boolean useHEAD = false;
 
-    @SamplerOption(names = "-H", description = "Add a custom HTTP header, e.g. 'Accept-Encoding: gzip' (can be repeated)")
+    @SamplerOption(
+            names = "-H",
+            description = "Add a custom HTTP header, e.g. 'Accept-Encoding: gzip' (can be repeated)")
     public String[] headers;
 
     @SamplerOption(

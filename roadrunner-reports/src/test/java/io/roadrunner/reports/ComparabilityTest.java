@@ -215,7 +215,8 @@ class ComparabilityTest {
         assertThat(result.isComparable()).isFalse();
         assertThat(result.mismatches())
                 .containsExactly(
-                        "Sampler options mismatch: baseline used {url=http://localhost:8080/}, but current used {url=http://localhost:9090/}");
+                        "Sampler options mismatch: baseline used {url=http://localhost:8080/}, but current used"
+                                + " {url=http://localhost:9090/}");
     }
 
     @Test

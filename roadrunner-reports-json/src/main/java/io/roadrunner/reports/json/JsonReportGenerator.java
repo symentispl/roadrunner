@@ -265,7 +265,9 @@ public class JsonReportGenerator implements ReportGenerator {
             if (Double.isNaN(value) || Double.isInfinite(value)) {
                 return nul();
             }
-            value(new java.math.BigDecimal(Double.toString(value)).stripTrailingZeros().toPlainString());
+            value(new java.math.BigDecimal(Double.toString(value))
+                    .stripTrailingZeros()
+                    .toPlainString());
             return this;
         }
 

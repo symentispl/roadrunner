@@ -88,7 +88,9 @@ class RunCommand {
     @Option(
             names = "--pause-detectors",
             description =
-                    "Correct latency measurements for pauses that would otherwise distort them: vt (virtual-thread pauses), jvm (JVM garbage-collection pauses), or vt,jvm for both. Leave unset to record raw latencies only.",
+                    "Correct latency measurements for pauses that would otherwise distort them: vt (virtual-thread"
+                            + " pauses), jvm (JVM garbage-collection pauses), or vt,jvm for both. Leave unset to"
+                            + " record raw latencies only.",
             converter = SetOfPauseDetectorKindConverter.class)
     EnumSet<PauseDetectorKind> pauseDetectors = EnumSet.noneOf(PauseDetectorKind.class);
 

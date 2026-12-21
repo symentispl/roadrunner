@@ -106,7 +106,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.16.0</version>
                 <configuration>
-                    <release>25</release>
+                    <release>27</release>
                     <compilerArgs>
                         <arg>--module-version=${project.version}</arg>
                     </compilerArgs>
@@ -204,24 +204,22 @@
                 <artifactId>spotless-maven-plugin</artifactId>
                 <version>3.12.0</version>
                 <configuration>
-                    <java>
-                        <!-- These are the defaults, you can override if you want -->
-                        <includes>
-                            <include>src/main/java/**/*.java</include>
-                            <include>src/test/java/**/*.java</include>
-                        </includes>
-                        <palantirJavaFormat>
-                            <version>2.102.0</version>
-                            <style>PALANTIR</style>
-                            <formatJavadoc>false</formatJavadoc>
-                        </palantirJavaFormat>
-                        <importOrder />
-                        <removeUnusedImports />
-                        <formatAnnotations />
-                    </java>
                     <pom>
                     </pom>
                 </configuration>
+            </plugin>
+            <!-- Java sources are formatted with open-java-format (Spotless' palantir step lacks JDK 27 support) -->
+            <plugin>
+                <groupId>dev.openjavaformat</groupId>
+                <artifactId>fmt-maven-plugin</artifactId>
+                <version>2.27.0.3</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>dev.openjavaformat</groupId>
+                        <artifactId>open-java-format</artifactId>
+                        <version>21.2.0</version>
+                    </dependency>
+                </dependencies>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

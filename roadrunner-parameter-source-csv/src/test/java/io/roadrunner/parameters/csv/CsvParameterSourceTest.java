@@ -38,10 +38,10 @@ class CsvParameterSourceTest {
     void loadParametersFromCsv() throws Exception {
         var csvFile = tempDir.resolve("data.csv");
         Files.writeString(csvFile, """
-                name,value
-                alice,1
-                bob,2
-                """);
+            name,value
+            alice,1
+            bob,2
+            """);
 
         var source = new CsvParameterSource(csvFile, ',');
         try (var feed = source.load()) {
@@ -98,9 +98,9 @@ class CsvParameterSourceTest {
     void providerUsesDefaultCommaSeparator() throws Exception {
         var csvFile = tempDir.resolve("data.csv");
         Files.writeString(csvFile, """
-                key
-                val
-                """);
+            key
+            val
+            """);
 
         var provider = new CsvParameterSourceProvider();
         var source = provider.create(Map.of("file", csvFile.toString()));
@@ -129,10 +129,10 @@ class CsvParameterSourceTest {
     void preserveValueType() throws Exception {
         var csvFile = tempDir.resolve("data.csv");
         Files.writeString(csvFile, """
-                name,value:int,report:file
-                alice,1,report1.txt
-                bob,2,report2.txt
-                """);
+            name,value:int,report:file
+            alice,1,report1.txt
+            bob,2,report2.txt
+            """);
 
         var source = new CsvParameterSource(csvFile, ',');
         try (var feed = source.load()) {
@@ -160,10 +160,10 @@ class CsvParameterSourceTest {
     void preserveEmptyValues() throws Exception {
         var csvFile = tempDir.resolve("data.csv");
         Files.writeString(csvFile, """
-                name,value
-                alice,
-                ,2
-                """);
+            name,value
+            alice,
+            ,2
+            """);
 
         var source = new CsvParameterSource(csvFile, ',');
         try (var feed = source.load()) {
@@ -182,9 +182,9 @@ class CsvParameterSourceTest {
     void bindTypedValuesByColumnOrderRegardlessOfHeaderOrder() throws Exception {
         var csvFile = tempDir.resolve("data.csv");
         Files.writeString(csvFile, """
-                report:file,name,value:int
-                report1.txt,alice,1
-                """);
+            report:file,name,value:int
+            report1.txt,alice,1
+            """);
 
         var source = new CsvParameterSource(csvFile, ',');
         try (var feed = source.load()) {
@@ -207,9 +207,9 @@ class CsvParameterSourceTest {
     void preserveBlankValueForTypedColumn() throws Exception {
         var csvFile = tempDir.resolve("data.csv");
         Files.writeString(csvFile, """
-                name,value:int
-                alice,
-                """);
+            name,value:int
+            alice,
+            """);
 
         var source = new CsvParameterSource(csvFile, ',');
         try (var feed = source.load()) {
@@ -225,9 +225,9 @@ class CsvParameterSourceTest {
     void throwsForUnknownColumnType() throws Exception {
         var csvFile = tempDir.resolve("data.csv");
         Files.writeString(csvFile, """
-                value:notatype
-                1
-                """);
+            value:notatype
+            1
+            """);
 
         var source = new CsvParameterSource(csvFile, ',');
         assertThatThrownBy(source::load)
@@ -239,9 +239,9 @@ class CsvParameterSourceTest {
     void throwsForDuplicateColumnNames() throws Exception {
         var csvFile = tempDir.resolve("data.csv");
         Files.writeString(csvFile, """
-                value:int,value:long
-                1,2
-                """);
+            value:int,value:long
+            1,2
+            """);
 
         var source = new CsvParameterSource(csvFile, ',');
         assertThatThrownBy(source::load).isInstanceOf(IllegalArgumentException.class);
@@ -251,9 +251,9 @@ class CsvParameterSourceTest {
     void trimsWhitespaceAroundColumnNameAndType() throws Exception {
         var csvFile = tempDir.resolve("data.csv");
         Files.writeString(csvFile, """
-                name, value : int
-                alice,1
-                """);
+            name, value : int
+            alice,1
+            """);
 
         var source = new CsvParameterSource(csvFile, ',');
         try (var feed = source.load()) {
@@ -269,9 +269,9 @@ class CsvParameterSourceTest {
     void throwsForInvalidBooleanValue() throws Exception {
         var csvFile = tempDir.resolve("data.csv");
         Files.writeString(csvFile, """
-                active:boolean
-                yes
-                """);
+            active:boolean
+            yes
+            """);
 
         var source = new CsvParameterSource(csvFile, ',');
         try (var feed = source.load()) {
@@ -288,10 +288,10 @@ class CsvParameterSourceTest {
     void acceptsCaseInsensitiveBooleanValues() throws Exception {
         var csvFile = tempDir.resolve("data.csv");
         Files.writeString(csvFile, """
-                active:boolean
-                TRUE
-                False
-                """);
+            active:boolean
+            TRUE
+            False
+            """);
 
         var source = new CsvParameterSource(csvFile, ',');
         try (var feed = source.load()) {
@@ -308,10 +308,10 @@ class CsvParameterSourceTest {
     void invalidTypedValueFailsWithRowAndColumnContextBeforeAnySamplingHappens() throws Exception {
         var csvFile = tempDir.resolve("data.csv");
         Files.writeString(csvFile, """
-                name,value:int
-                alice,1
-                bob,not-a-number
-                """);
+            name,value:int
+            alice,1
+            bob,not-a-number
+            """);
 
         var source = new CsvParameterSource(csvFile, ',');
         try (var feed = source.load()) {

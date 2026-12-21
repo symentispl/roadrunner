@@ -55,7 +55,8 @@ public class SamplerExtensionPointBenchmarks {
             fixture = new NoOpSamplerProvider();
             sampler = fixture.query("SELECT 1");
             extensionPointSampler = SamplerExtensionPoint.bind(fixture, """
-                            query("SELECT 1")""").get();
+                query("SELECT 1")\
+                """).get();
         }
     }
 

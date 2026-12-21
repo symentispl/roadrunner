@@ -141,7 +141,10 @@ public class HtmlReportGenerator implements ReportGenerator {
         }
         return model.statusBreakdown().entrySet().stream()
                 .map(e -> String.format(
-                        Locale.ROOT, "<tr><td>%s</td><td class=\"num\">%,d</td></tr>", escape(e.getKey()), e.getValue()))
+                        Locale.ROOT,
+                        "<tr><td>%s</td><td class=\"num\">%,d</td></tr>",
+                        escape(e.getKey()),
+                        e.getValue()))
                 .collect(Collectors.joining());
     }
 
@@ -165,7 +168,7 @@ public class HtmlReportGenerator implements ReportGenerator {
                 array(latency.p99()),
                 array(rate),
                 // x is 1/(1-p): 50% -> 2, 90% -> 10, 99% -> 100, 99.9% -> 1000.
-String.format(
+                String.format(
                         Locale.ROOT,
                         "[{\"x\":2,\"y\":%d},{\"x\":10,\"y\":%d},{\"x\":100,\"y\":%d},{\"x\":1000,\"y\":%d}]",
                         model.p50(),

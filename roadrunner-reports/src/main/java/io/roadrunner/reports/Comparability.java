@@ -47,7 +47,8 @@ public record Comparability(boolean isComparable, List<String> mismatches) {
             RunManifestComparison.quoted("Load model", RunManifest::loadModel),
             RunManifestComparison.quoted("Load concurrency", RunManifest::loadConcurrency)
                     .onlyIf(SAME_CLOSED_MODEL),
-            RunManifestComparison.quoted("Load requests", RunManifest::loadRequests).onlyIf(SAME_CLOSED_MODEL),
+            RunManifestComparison.quoted("Load requests", RunManifest::loadRequests)
+                    .onlyIf(SAME_CLOSED_MODEL),
             RunManifestComparison.quoted("Load rate", RunManifest::loadRate).onlyIf(SAME_OPEN_MODEL),
             RunManifestComparison.quoted("Load duration", RunManifest::loadDuration)
                     .onlyIf(SAME_OPEN_MODEL),

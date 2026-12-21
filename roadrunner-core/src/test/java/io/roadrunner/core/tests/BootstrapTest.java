@@ -41,8 +41,7 @@ class BootstrapTest {
 
         try (var roadrunner = bootstrap.build()) {
             assertThat(bootstrap.outputDir()).isDirectory();
-            assertThat(bootstrap.outputDir().getFileName().toString())
-                    .matches("roadrunner-\\d{8}-\\d{6}(-\\d+)?");
+            assertThat(bootstrap.outputDir().getFileName().toString()).matches("roadrunner-\\d{8}-\\d{6}(-\\d+)?");
         } finally {
             if (bootstrap.outputDir() != null) {
                 Files.deleteIfExists(bootstrap.outputDir());
@@ -53,9 +52,7 @@ class BootstrapTest {
     @Test
     void createsOutputDirectoryUsingConfiguredNamingStrategy() throws Exception {
         var expected = tempDir.resolve("custom-run");
-        var bootstrap = new Bootstrap()
-                .withClosedWorldModel(1, 1)
-                .withOutputNamingStrategy(() -> expected.toString());
+        var bootstrap = new Bootstrap().withClosedWorldModel(1, 1).withOutputNamingStrategy(() -> expected.toString());
 
         try (var roadrunner = bootstrap.build()) {
             assertThat(bootstrap.outputDir()).isEqualTo(expected).isDirectory();
@@ -66,12 +63,12 @@ class BootstrapTest {
     void appendsSuffixWhenGeneratedOutputDirectoryAlreadyExists() throws Exception {
         var existing = Files.createDirectory(tempDir.resolve("custom-run"));
         var marker = Files.writeString(existing.resolve("keep.txt"), "previous run");
-        var bootstrap = new Bootstrap()
-                .withClosedWorldModel(1, 1)
-                .withOutputNamingStrategy(() -> existing.toString());
+        var bootstrap = new Bootstrap().withClosedWorldModel(1, 1).withOutputNamingStrategy(() -> existing.toString());
 
         try (var roadrunner = bootstrap.build()) {
-            assertThat(bootstrap.outputDir()).isEqualTo(tempDir.resolve("custom-run-2")).isDirectory();
+            assertThat(bootstrap.outputDir())
+                    .isEqualTo(tempDir.resolve("custom-run-2"))
+                    .isDirectory();
             assertThat(marker).hasContent("previous run");
         }
     }
@@ -94,9 +91,7 @@ class BootstrapTest {
     void rejectsBuildWithoutLoadStrategy() {
         var bootstrap = new Bootstrap().withOutputDir(tempDir);
 
-        assertThatIllegalStateException()
-                .isThrownBy(bootstrap::build)
-                .withMessage("Load strategy must be configured");
+        assertThatIllegalStateException().isThrownBy(bootstrap::build).withMessage("Load strategy must be configured");
     }
 
     @Test

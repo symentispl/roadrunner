@@ -28,7 +28,9 @@ public class HttpSamplerOptions implements SamplerOptions<HttpSamplerProvider> {
             description = "The operation to run on each request, e.g. GET(\"http://localhost:8080/\")")
     public String expression;
 
-    @SamplerOption(names = "--connect-timeout", description = "Connection timeout in milliseconds (default: ${DEFAULT-VALUE})")
+    @SamplerOption(
+            names = "--connect-timeout",
+            description = "Connection timeout in milliseconds (default: ${DEFAULT-VALUE})")
     public long connectTimeoutMillis = 10_000;
 
     @SamplerOption(
@@ -40,7 +42,8 @@ public class HttpSamplerOptions implements SamplerOptions<HttpSamplerProvider> {
     @SamplerOption(
             names = "--follow-redirects",
             description =
-                    "Specifies whether requests will automatically follow redirects issued by the server. (default: ${DEFAULT-VALUE})")
+                    "Specifies whether requests will automatically follow redirects issued by the server. (default:"
+                            + " ${DEFAULT-VALUE})")
     public HttpClient.Redirect followRedirects = HttpClient.Redirect.NEVER;
 
     @SamplerOption(
