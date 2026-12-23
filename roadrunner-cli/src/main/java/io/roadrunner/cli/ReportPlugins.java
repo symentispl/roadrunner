@@ -40,12 +40,11 @@ public final class ReportPlugins implements AutoCloseable {
                 .map(ServiceLoader.Provider::get)
                 .peek(plugin -> LOG.info("found report plugin {}", plugin.name()))
                 .collect(toMap(ReportPlugin::name, identity(), (first, second) -> {
-                    throw new IllegalStateException(
-                            "duplicate report plugin name '%s': found %s and %s"
-                                    .formatted(
-                                            first.name(),
-                                            first.getClass().getName(),
-                                            second.getClass().getName()));
+                    throw new IllegalStateException("duplicate report plugin name '%s': found %s and %s"
+                            .formatted(
+                                    first.name(),
+                                    first.getClass().getName(),
+                                    second.getClass().getName()));
                 }));
         return new ReportPlugins(plugins);
     }

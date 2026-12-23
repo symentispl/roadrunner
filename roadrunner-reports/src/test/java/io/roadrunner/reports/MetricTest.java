@@ -49,7 +49,8 @@ class MetricTest {
         assertThatThrownBy(() -> Metric.fromLabel(invalidLabel))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage(
-                        "unknown comparison metric '%s', expected one of: min, mean, max, p50, p90, p99, p999, throughput, errors",
+                        "unknown comparison metric '%s', expected one of: min, mean, max, p50, p90, p99, p999,"
+                                + " throughput, errors",
                         invalidLabel);
     }
 

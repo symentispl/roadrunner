@@ -26,7 +26,7 @@ outputs = [
 
 [tasks."build:format"]
 description = "Format code"
-run = "mvnd -q spotless:apply license:format"
+run = "mvnd -q spotless:apply dev.openjavaformat:fmt-maven-plugin:format license:format"
 
 [tasks."lint:sh"]
 description = "Lint shell scripts with shellcheck"

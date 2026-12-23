@@ -55,12 +55,11 @@ public final class SamplerPlugins implements AutoCloseable {
                         loadPluginSubdirectoryProviders(preferences))
                 .flatMap(Function.identity())
                 .collect(toMap(SamplerPlugin::name, Function.identity(), (first, second) -> {
-                    throw new IllegalStateException(
-                            "duplicate sampler plugin name '%s': found %s and %s"
-                                    .formatted(
-                                            first.name(),
-                                            first.getClass().getName(),
-                                            second.getClass().getName()));
+                    throw new IllegalStateException("duplicate sampler plugin name '%s': found %s and %s"
+                            .formatted(
+                                    first.name(),
+                                    first.getClass().getName(),
+                                    second.getClass().getName()));
                 }));
         return new SamplerPlugins(samplers);
     }

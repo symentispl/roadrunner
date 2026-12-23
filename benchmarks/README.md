@@ -75,7 +75,7 @@ benchmarks/
 
 ### Prerequisites
 
-- **Java 25**: Already installed in this project
+- **Java 27**: Already installed in this project
 - **Maven/mvnd**: Already installed
 - **jq**: JSON processor for bash scripts
   ```bash

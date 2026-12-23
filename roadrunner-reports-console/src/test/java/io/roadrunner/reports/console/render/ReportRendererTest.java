@@ -130,16 +130,47 @@ class ReportRendererTest {
     void emptyStatusBreakdownSaysSo() throws Exception {
         var m = sampleModel();
         var empty = new ReportModel(
-                m.total(), m.success(), m.errors(), m.durationSeconds(), m.throughput(), m.errorPercentage(),
-                m.minMs(), m.meanMs(), m.maxMs(), m.p50(), m.p90(), m.p99(), m.p999(), m.latencyBuckets(),
-                m.throughputSeries(), m.usersOverTime(), Map.of(), m.latencyOverTime());
+                m.total(),
+                m.success(),
+                m.errors(),
+                m.durationSeconds(),
+                m.throughput(),
+                m.errorPercentage(),
+                m.minMs(),
+                m.meanMs(),
+                m.maxMs(),
+                m.p50(),
+                m.p90(),
+                m.p99(),
+                m.p999(),
+                m.latencyBuckets(),
+                m.throughputSeries(),
+                m.usersOverTime(),
+                Map.of(),
+                m.latencyOverTime());
         assertThat(ReportRenderer.render(empty, dumbTheme())).contains("no status recorded");
     }
 
     @Test
     void degenerateRunWithNoDurationRendersZeroRates() throws Exception {
         var empty = new ReportModel(
-                0, 0, 0, 0.0, 0.0, 0.0, 0, 0, 0, 0, 0, 0, 0, new long[20], new long[3], new long[3], Map.of(),
+                0,
+                0,
+                0,
+                0.0,
+                0.0,
+                0.0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                new long[20],
+                new long[3],
+                new long[3],
+                Map.of(),
                 new LatencyOverTime(new long[3], new long[3], new long[3]));
         var out = ReportRenderer.render(empty, dumbTheme());
         assertThat(out).contains("requests    0").contains("duration    0.0 s");

@@ -60,8 +60,8 @@ class RunManifestComparisonTest {
 
     @Test
     void onlyIfSkipsComparisonWhenConditionIsFalse() {
-        var comparison = RunManifestComparison.quoted("Sampler", RunManifest::sampler)
-                .onlyIf((b, c) -> false);
+        var comparison =
+                RunManifestComparison.quoted("Sampler", RunManifest::sampler).onlyIf((b, c) -> false);
         assertThat(comparison.compare(manifest("http", Map.of()), manifest("vm", Map.of())))
                 .isEmpty();
     }
@@ -92,7 +92,23 @@ class RunManifestComparisonTest {
 
     private static RunManifest manifest(String sampler, Map<String, String> samplerOptions, String pauseDetectors) {
         return new RunManifest(
-                "v", "t", sampler, samplerOptions, "closed", "1", "1", "1", "1", pauseDetectors, "p", "j", "a", "o",
-                "ov", "arch", "1", "1");
+                "v",
+                "t",
+                sampler,
+                samplerOptions,
+                "closed",
+                "1",
+                "1",
+                "1",
+                "1",
+                pauseDetectors,
+                "p",
+                "j",
+                "a",
+                "o",
+                "ov",
+                "arch",
+                "1",
+                "1");
     }
 }

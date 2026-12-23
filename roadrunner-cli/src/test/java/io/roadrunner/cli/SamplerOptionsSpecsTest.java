@@ -43,7 +43,9 @@ class SamplerOptionsSpecsTest {
         @SamplerParameter(paramLabel = "expression", description = "what to run")
         public String expression;
 
-        @SamplerOption(names = {"-t", "--timeout"}, description = "timeout (default: ${DEFAULT-VALUE})")
+        @SamplerOption(
+                names = {"-t", "--timeout"},
+                description = "timeout (default: ${DEFAULT-VALUE})")
         public long timeout = 5000;
 
         @SamplerOption(names = "-m", defaultValue = "GET")
@@ -137,7 +139,8 @@ class SamplerOptionsSpecsTest {
         var commandLine = parse(options, "--url", "u", "-p", "f", "x");
 
         var values = commandLine.getCommandSpec().options().stream()
-                .filter(o -> o.longestName().equals("--timeout") || o.longestName().equals("-p"))
+                .filter(o ->
+                        o.longestName().equals("--timeout") || o.longestName().equals("-p"))
                 .map(o -> o.longestName() + "=" + o.getValue())
                 .toList();
 
