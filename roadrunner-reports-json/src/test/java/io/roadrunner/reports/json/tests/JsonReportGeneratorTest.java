@@ -80,17 +80,25 @@ class JsonReportGeneratorTest {
             var sliceSeconds = tp.getMember("sliceSeconds").asDouble();
             assertThat(tp.getMember("requestsPerSecond").getArrayElement(0).asDouble() * sliceSeconds)
                     .isCloseTo(model.throughputSeries()[0], org.assertj.core.data.Offset.offset(0.01));
-            assertThat(r.getMember("status").getMemberKeys()).containsExactlyInAnyOrderElementsOf(
-                    model.statusBreakdown().keySet());
+            assertThat(r.getMember("status").getMemberKeys())
+                    .containsExactlyInAnyOrderElementsOf(model.statusBreakdown().keySet());
             var config = r.getMember("configuration");
-            assertThat(config.getMember("sampler").getMember("options").getMember("--timeout").asString())
+            assertThat(config.getMember("sampler")
+                            .getMember("options")
+                            .getMember("--timeout")
+                            .asString())
                     .isEqualTo("5s");
-            assertThat(config.getMember("loadModel").getMember("concurrency").asInt()).isEqualTo(5);
+            assertThat(config.getMember("loadModel").getMember("concurrency").asInt())
+                    .isEqualTo(5);
             assertThat(config.getMember("loadModel").getMember("rate").isNull()).isTrue();
             assertThat(config.getMember("loadModel").getMember("pauseDetectors").getArraySize())
                     .isEqualTo(2);
-            assertThat(config.getMember("environment").getMember("cpus").asInt()).isEqualTo(8);
-            assertThat(config.getMember("environment").getMember("os").getMember("name").asString())
+            assertThat(config.getMember("environment").getMember("cpus").asInt())
+                    .isEqualTo(8);
+            assertThat(config.getMember("environment")
+                            .getMember("os")
+                            .getMember("name")
+                            .asString())
                     .isEqualTo("Linux");
         });
     }
@@ -136,21 +144,41 @@ class JsonReportGeneratorTest {
 
     @Test
     void emptyStatusIsAnEmptyObject(@TempDir Path tempDir) throws Exception {
-        parse(generate(tempDir, synthetic(10, Map.of())), r -> assertThat(
-                        r.getMember("status").getMemberKeys())
-                .isEmpty());
+        parse(
+                generate(tempDir, synthetic(10, Map.of())),
+                r -> assertThat(r.getMember("status").getMemberKeys()).isEmpty());
     }
 
     @Test
     void emptyRunDoesNotProduceNonFiniteNumbers(@TempDir Path tempDir) throws Exception {
         var model = new ReportModel(
-                0, 0, 0, 0, Double.NaN, Double.POSITIVE_INFINITY, 0, 0, 0, 0, 0, 0, 0,
-                new long[20], new long[0], new long[0], Map.of(), new LatencyOverTime(new long[0], new long[0], new long[0]));
+                0,
+                0,
+                0,
+                0,
+                Double.NaN,
+                Double.POSITIVE_INFINITY,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                new long[20],
+                new long[0],
+                new long[0],
+                Map.of(),
+                new LatencyOverTime(new long[0], new long[0], new long[0]));
         var json = generate(tempDir, model);
 
         assertThat(json).doesNotContain("NaN", "Infinity");
-        parse(json, r -> assertThat(r.getMember("summary").getMember("throughputPerSecond").isNull())
-                .isTrue());
+        parse(
+                json,
+                r -> assertThat(r.getMember("summary")
+                                .getMember("throughputPerSecond")
+                                .isNull())
+                        .isTrue());
     }
 
     @Test
@@ -163,8 +191,10 @@ class JsonReportGeneratorTest {
             assertThat(json).contains("\"requests\":1234", "\"percentile\":99.9");
             assertThat(json.chars().filter(c -> Character.isDigit(c) && c > '9').count())
                     .isZero();
-            parse(json, r -> assertThat(r.getMember("summary").getMember("requests").asLong())
-                    .isEqualTo(1_234));
+            parse(
+                    json,
+                    r -> assertThat(r.getMember("summary").getMember("requests").asLong())
+                            .isEqualTo(1_234));
         } finally {
             Locale.setDefault(previous);
         }
@@ -186,15 +216,31 @@ class JsonReportGeneratorTest {
     }
 
     private static String generate(Path dir, ReportModel model) throws Exception {
-        new JsonReportGenerator(Map.of("outputDir", dir.toString())).generate(model, new PrintWriter(new StringWriter()));
+        new JsonReportGenerator(Map.of("outputDir", dir.toString()))
+                .generate(model, new PrintWriter(new StringWriter()));
         return Files.readString(dir.resolve("report.json"));
     }
 
     private static RunManifest manifest(String sampler, Map<String, String> options, String loadModel) {
         var open = "open".equals(loadModel);
         return new RunManifest(
-                "1.2.3", "2026-10-28T10:00:00Z", sampler, options, loadModel, open ? "" : "5", open ? "" : "100",
-                open ? "50" : "", open ? "PT1M" : "", open ? "" : "vt,jvm", "", "27", "", "Linux", "6.17", "amd64", "8",
+                "1.2.3",
+                "2026-10-28T10:00:00Z",
+                sampler,
+                options,
+                loadModel,
+                open ? "" : "5",
+                open ? "" : "100",
+                open ? "50" : "",
+                open ? "PT1M" : "",
+                open ? "" : "vt,jvm",
+                "",
+                "27",
+                "",
+                "Linux",
+                "6.17",
+                "amd64",
+                "8",
                 "1024");
     }
 
@@ -203,8 +249,24 @@ class JsonReportGeneratorTest {
         var flat = new long[slices];
         java.util.Arrays.fill(flat, total / slices);
         return new ReportModel(
-                total, total, 0, 60, total / 60.0, 0, 1, 5, 900, 5, 20, 80, 400,
-                new long[20], flat, flat, status, new LatencyOverTime(flat, flat, flat));
+                total,
+                total,
+                0,
+                60,
+                total / 60.0,
+                0,
+                1,
+                5,
+                900,
+                5,
+                20,
+                80,
+                400,
+                new long[20],
+                flat,
+                flat,
+                status,
+                new LatencyOverTime(flat, flat, flat));
     }
 
     private static ReportModel modelFromFixture() {

@@ -27,20 +27,17 @@ public final class OutputDirectoryCreator {
     public static Path create(Path basePath) throws IOException {
         Objects.requireNonNull(basePath, "basePath cannot be null");
 
-
         var fileName = basePath.getFileName();
 
         if (fileName == null || fileName.toString().isEmpty()) {
-            throw new IllegalArgumentException(
-                    "basePath must contain a directory name");
+            throw new IllegalArgumentException("basePath must contain a directory name");
         }
 
         var candidate = basePath;
         int suffix = 2;
 
         while (Files.exists(candidate)) {
-            candidate = basePath.resolveSibling(
-                    fileName + "-" + suffix);
+            candidate = basePath.resolveSibling(fileName + "-" + suffix);
             suffix++;
         }
 

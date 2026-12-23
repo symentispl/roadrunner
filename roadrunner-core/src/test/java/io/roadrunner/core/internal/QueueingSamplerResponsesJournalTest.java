@@ -32,7 +32,6 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.awaitility.Awaitility;
 import org.junit.jupiter.api.Test;
 
@@ -118,7 +117,9 @@ class QueueingSamplerResponsesJournalTest {
             }
 
             var closer = Thread.ofPlatform().start(journal::close);
-            Awaitility.await().atMost(Duration.ofSeconds(5)).until(() -> closer.getState() == Thread.State.TIMED_WAITING);
+            Awaitility.await()
+                    .atMost(Duration.ofSeconds(5))
+                    .until(() -> closer.getState() == Thread.State.TIMED_WAITING);
             allowFirstBatch.countDown();
             closer.join(TimeUnit.SECONDS.toMillis(5));
 

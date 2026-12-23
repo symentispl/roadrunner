@@ -56,7 +56,8 @@ class SamplerExtensionPointTest {
         var fixture = new QueryFixture();
 
         var sampler = SamplerExtensionPoint.bind(fixture, """
-                query("SELECT 1")""").get();
+            query("SELECT 1")\
+            """).get();
         var response = sampler.execute(SamplerParameters.NONE, SamplerResponseBuilder.newBuilder());
 
         assertThat(fixture.lastSql()).isEqualTo("SELECT 1");
@@ -76,7 +77,8 @@ class SamplerExtensionPointTest {
     @Test
     void eachSupplierInvocationProducesAFreshSampler() {
         var samplerSupplier = SamplerExtensionPoint.bind(new QueryFixture(), """
-                query("SELECT 1")""");
+            query("SELECT 1")\
+            """);
 
         assertThat(samplerSupplier.get()).isNotSameAs(samplerSupplier.get());
     }
@@ -98,7 +100,8 @@ class SamplerExtensionPointTest {
     @Test
     void malformedExpressionThrows() {
         assertThatThrownBy(() -> SamplerExtensionPoint.bind(new QueryFixture(), """
-                query("unterminated"""))
+            query("unterminated\
+            """))
                 .isInstanceOf(SamplerExpressionException.class)
                 .hasMessageContaining("Unterminated string literal");
     }
@@ -106,7 +109,8 @@ class SamplerExtensionPointTest {
     @Test
     void unknownMethodNameThrows() {
         assertThatThrownBy(() -> SamplerExtensionPoint.bind(new QueryFixture(), """
-                update("SELECT 1")"""))
+            update("SELECT 1")\
+            """))
                 .isInstanceOf(SamplerExpressionException.class)
                 .hasMessageContaining("update");
     }
@@ -114,7 +118,8 @@ class SamplerExtensionPointTest {
     @Test
     void arityMismatchThrows() {
         assertThatThrownBy(() -> SamplerExtensionPoint.bind(new QueryFixture(), """
-                query("a", "b")"""))
+            query("a", "b")\
+            """))
                 .isInstanceOf(SamplerExpressionException.class)
                 .hasMessageContaining("query");
     }
@@ -122,7 +127,8 @@ class SamplerExtensionPointTest {
     @Test
     void nonStringParameterThrows() {
         assertThatThrownBy(() -> SamplerExtensionPoint.bind(new NonStringParameterFixture(), """
-                withInt("1")"""))
+            withInt("1")\
+            """))
                 .isInstanceOf(PluginInitializationException.class)
                 .hasMessageContaining("withInt");
     }

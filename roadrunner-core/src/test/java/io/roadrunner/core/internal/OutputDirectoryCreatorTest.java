@@ -81,8 +81,7 @@ class OutputDirectoryCreatorTest {
         for (int suffix = 2; suffix < missingSuffix; suffix++) {
             Files.createDirectory(tempDir.resolve("roadrunner-20261023-120000-" + suffix));
         }
-        var higherSuffix = Files.createDirectory(
-                tempDir.resolve("roadrunner-20261023-120000-" + (missingSuffix + 1)));
+        var higherSuffix = Files.createDirectory(tempDir.resolve("roadrunner-20261023-120000-" + (missingSuffix + 1)));
 
         var created = OutputDirectoryCreator.create(basePath);
 

@@ -36,39 +36,11 @@
         <plugins>
             <!-- Only format module-info.java — skip the LatencyUtils sources (CC0 licensed) -->
             <plugin>
-                <groupId>com.diffplug.spotless</groupId>
-                <artifactId>spotless-maven-plugin</artifactId>
+                <groupId>dev.openjavaformat</groupId>
+                <artifactId>fmt-maven-plugin</artifactId>
                 <configuration>
-                    <java>
-                        <includes>
-                            <include>src/main/java/**/*.java</include>
-                            <include>src/test/java/**/*.java</include>
-                        </includes>
-                        <excludes>
-                            <exclude>src/main/java/io/roadrunner/latency/LatencyStats.java</exclude>
-                            <exclude>src/main/java/io/roadrunner/latency/PauseDetector.java</exclude>
-                            <exclude>src/main/java/io/roadrunner/latency/SimplePauseDetector.java</exclude>
-                            <exclude>src/main/java/io/roadrunner/latency/PauseDetectorListener.java</exclude>
-                            <exclude>src/main/java/io/roadrunner/latency/IntervalEstimator.java</exclude>
-                            <exclude>src/main/java/io/roadrunner/latency/MovingAverageIntervalEstimator.java</exclude>
-                            <exclude>src/main/java/io/roadrunner/latency/TimeCappedMovingAverageIntervalEstimator.java</exclude>
-                            <exclude>src/main/java/io/roadrunner/latency/TimeServices.java</exclude>
-                            <exclude>src/main/java/io/roadrunner/latency/RealTimeServices.java</exclude>
-                            <exclude>src/main/java/io/roadrunner/latency/SimulatedTimeServices.java</exclude>
-                            <exclude>src/main/java/io/roadrunner/latency/package-info.java</exclude>
-                            <exclude>src/test/java/io/roadrunner/latency/LatencyStatsTest.java</exclude>
-                            <exclude>src/test/java/io/roadrunner/latency/MovingAverageIntervalEstimatorTest.java</exclude>
-                            <exclude>src/test/java/io/roadrunner/latency/SimplePauseDetectorTest.java</exclude>
-                            <exclude>src/test/java/io/roadrunner/latency/TimeCappedMovingAverageIntervalEstimatorTest.java</exclude>
-                        </excludes>
-                        <palantirJavaFormat>
-                            <style>PALANTIR</style>
-                            <formatJavadoc>false</formatJavadoc>
-                        </palantirJavaFormat>
-                        <importOrder />
-                        <removeUnusedImports />
-                        <formatAnnotations />
-                    </java>
+                    <filesNamePattern>.*module-info\.java</filesNamePattern>
+                    <skipTestSourceDirectory>true</skipTestSourceDirectory>
                 </configuration>
             </plugin>
         </plugins>

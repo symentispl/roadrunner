@@ -39,7 +39,9 @@ public class JDBCSamplerOptions implements SamplerOptions<JDBCSamplerProvider> {
     @SamplerOption(names = "--driver", description = "Path to JDBC driver JAR file", required = true)
     public Path driverPath;
 
-    @SamplerOption(names = "--driver-class", description = "Fully-qualified JDBC driver class name (auto-detected if omitted)")
+    @SamplerOption(
+            names = "--driver-class",
+            description = "Fully-qualified JDBC driver class name (auto-detected if omitted)")
     public String driverClass;
 
     @SamplerOption(names = "--pool-size", description = "Maximum connection pool size (default: ${DEFAULT-VALUE})")
